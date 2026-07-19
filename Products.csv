@@ -1,0 +1,31 @@
+Product_ID,Product_Name,Category,Price
+101,Laptop,Electronics,55000
+102,Phone,Electronics,25000
+103,Monitor,Electronics,14000
+104,Keyboard,Electronics,1500
+105,Mouse,Electronics,800
+106,Printer,Electronics,9000
+107,Tablet,Electronics,22000
+108,Watch,Electronics,8000
+109,Chair,Furniture,7000
+110,Table,Furniture,12000
+111,Bookshelf,Furniture,6500
+112,Sofa,Furniture,25000
+113,Lamp,Furniture,1200
+114,Headphones,Electronics,3000
+115,Power Bank,Electronics,1800
+116,SSD,Electronics,5000
+117,Webcam,Electronics,3500
+118,Speaker,Electronics,4500
+119,Router,Electronics,2800
+120,Gaming Chair,Furniture,15000
+121,Pen Drive,Electronics,900
+122,Microphone,Electronics,6000
+123,Projector,Electronics,30000
+124,TV,Electronics,45000
+125,Fan,Home,2200
+126,AC,Home,38000
+127,Mixer,Home,3200
+128,Bottle,Home,500
+129,Notebook,Stationery,120
+130,Calculator,Stationery,700

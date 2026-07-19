@@ -1,0 +1,437 @@
+/*=========================================SQL SALES ANALYTICS PROJECT==================================================================
+
+											Author Name : Gulshan Sharma
+											Database : sales_Analytics
+											Description : Business analysis using SQL 										       
+*/                   
+
+                         
+/*  Question 1 : How many Customers are available in database */
+select count(*) from customers;
+
+
+/*  Question 2 : How many Products are available? */
+select count(*) from products;
+
+
+/*  Question 3 : How many orders have been placed? */
+select count(*) Total_orders from orders;
+
+
+/*  Question 4 : How many order_details are available? */
+select count(*) Total_order_details from order_details;
+
+
+/*  Question 5 : Display all customers */
+select *  from customers;
+ 
+ 
+/*  Question 6 : Display all products */
+select *  from products;
+
+
+/*  Question 7 : Display all unique cities where customers belongs */
+select distinct city
+from customers;
+
+
+/*  Question 8 : Display all customers whose age is greater than 30 years */
+select * from customers 
+where age>=30 ;
+
+
+/*  Question 9 : Display all products whose proice is greater then 10000 */
+select * from products 
+where price>=10000 ;
+
+
+/*  Question 10 : Display the top 5 most expensive products */
+select * from products 
+order by price desc
+limit 5 ;
+
+
+/*  Question 11 : Count the number of customers in each city */
+select city, count(*) Total_Customers
+from customers
+group by city
+order by Total_Customers desc;
+
+
+/*  Question 12 : display the average product price for each category */
+select category, avg(price) avg_product_price
+from products
+group  by category;
+
+
+/*  Question 13 : How many orders were placed using each payment mode */
+select payment_mode, count(*) Total_count
+from orders
+group by payment_mode
+order by Total_count desc;
+
+
+/*  Question 14 : Display all orders placed after 1st july 2025 */
+select * from orders
+where order_date > '2025-07-01';
+
+
+/*  Question 15 : how many orders were placed in each month? */
+select month(order_date) as Month_No, count(*) Total_order
+from orders
+group by order_date
+order by count(*) desc;
+
+
+/*  Question 16 : show all orders paid using upi */
+select * from orders 
+where Payment_Mode='upi';
+
+
+/*  Question 17 : show the first 10 lattest orders */
+select * from orders
+order by order_date desc
+limit 10;
+
+
+/*  Question 18 : find the earlieast order date */
+select min(order_date) first_order_date from orders;
+
+
+/*  Question 19 : Find the lattest order date */
+select max(order_date) Lattest_Order_Date from orders;
+
+
+/*  Question 20 : find the total quantity sold */
+select sum(quantity) Total_Quantity_Sold
+from order_details;
+
+
+/*  Question 21 : How many orders has each customer placed? */
+select customer_id, count(order_id) Total_Orders
+from orders
+group by customer_id
+order by Total_Orders desc;
+
+
+/*  Question 22 : show customers who placed more than 5 orders */
+select customer_id, 
+count(order_id) total_orders
+from orders
+group by customer_id
+having  total_orders >5
+order by total_orders desc;
+
+
+ /*  Question 23 : show total quantity sold for each product */
+ select product_id, sum(quantity)  as Total_Quantity
+ from order_details
+ group by product_id
+ order by Total_Quantity desc;
+ 
+ 
+  /*  Question 24 : show products whose total quantity sold is greater than 20 */
+select product_id, sum(quantity) as Total_Quantity
+from order_details
+group by product_id
+having  Total_Quantity>20
+order by Total_Quantity desc;
+
+
+  /*  Question 25 : classify products based on price. :  */
+select product_name, price,
+case when price>=30000 then 'Premium'
+when price>=10000 then 'Midrange' else 'Budget'
+end as Status
+from products;
+
+
+  /*  Question 26 : Display customer name with their orders. */
+select c.customer_name,
+o.order_id
+from customers c inner join orders o
+on c.customer_id = o.customer_id;
+
+
+  /*  Question 27 : Display customer name and payment mode. */
+  select c.customer_name,
+  o.payment_mode
+  from customers c inner join orders o
+  on c.customer_id = o.customer_id;
+
+
+  /*  Question 28 : Show all products purchased in each order. */
+select o.order_id,
+p.product_name,
+ o.quantity
+ from order_details o 
+ inner join products p 
+ on o.product_id = p.product_id;
+ 
+ 
+   /*  Question 29 : Display customer name and products purchased. */
+   select c.customer_name,
+   p.product_name,
+   od.quantity
+   from customers c inner join orders o
+   on c.customer_id = o.customer_id
+   inner join order_details od 
+   on o.order_id = od.order_id
+   inner join products p
+   on od.product_id = p.product_id;
+   
+   
+/*  Question 30 : Display customer name, product name, quantity and order date. */
+  select c.customer_name,
+   p.product_name,
+   od.quantity,
+   o.order_date
+   from customers c inner join orders o
+   on c.customer_id = o.customer_id
+   inner join order_details od 
+   on o.order_id = od.order_id
+   inner join products p
+   on od.product_id = p.product_id;
+
+
+/*  Question 31 : Calculate total revenue generated by each product.  */
+select p.product_name,
+ sum(od.Quantity * p.price) as total_revenue
+from order_details od inner join products p
+on od.Product_ID = p.product_id
+group by product_name;
+
+   
+/*  Question 32 : Display the top 5 products by revenue  */
+select p.product_name,
+sum(p.price * od.quantity) as Top_revenue
+from order_details od inner join products p
+on od.Product_ID = p.Product_ID
+group by p.Product_Name
+order by Top_revenue desc
+limit 5;
+
+
+/*  Question 33 : Calculate total revenue generated by each customer.  */
+select c.customer_name,
+sum(od.quantity * p.price) as Total_revenue
+from customers c inner join orders o 
+on c.customer_id = o.customer_id
+inner join order_details od
+on o.order_id = od.order_id
+inner join products p
+on od.product_id = p.product_id
+group by customer_name
+order by Total_revenue desc;
+
+
+/*  Question 34 : Display the top 5 customers by revenue   */
+select c.customer_name,
+sum(od.quantity * p.price) as Total_revenue
+from customers c inner join orders o 
+on c.customer_id = o.customer_id
+inner join order_details od
+on o.order_id = od.order_id
+inner join products p
+on od.product_id = p.product_id
+group by customer_name
+order by Total_revenue desc
+limit 5;
+
+
+/*  Question 35 : Display total revenue generated in each city  */
+select c.city,
+sum(od.quantity * p.price) as Total_revenue
+from customers c inner join orders o 
+on c.customer_id = o.customer_id
+inner join order_details od
+on o.order_id = od.order_id
+inner join products p
+on od.product_id = p.product_id
+group by c.city
+order by Total_revenue desc;
+ 
+
+/*  Question 36 : Find products whose price is higher than the averge price. */
+select product_name,
+price
+from products where price >
+(
+select avg(price) from products
+);
+
+
+/*  Question 37 : Display customers whose total revenue is greater then the average customer revenue. */
+select c.customer_name,
+sum(od.quantity * p.price) as Total_revenue
+from customers c join orders o
+on c.customer_id = o.customer_id
+ join order_details od
+on o.order_id = od.order_id
+ join products p
+on od.Product_ID = p.product_id
+group by c.customer_name
+having sum(od.quantity * p.price) > 
+ (
+select avg(Customer_revenue)
+from 
+(
+select sum(od.quantity * p.price) 
+as Customer_revenue
+from customers c  join orders o
+on c.customer_id = o.customer_id
+ join order_details od
+on o.order_id = od.order_id
+ join products p
+on od.Product_ID = p.product_id
+group by c.customer_id
+) as AvgRevenue
+);
+
+
+/*  Question 38 : Rank products based on total revenue */
+select p.product_name,
+sum(p.price * od.quantity) as Total_revenue,
+rank() over(order by sum(p.price * od.quantity) desc) as product_rank
+from products p 
+join order_details od
+on od.Product_id = p.product_id
+group by p.product_name;
+ 
+
+/*  Question 39 : Who are the Top 5 Customers based on total revenue generated? */
+
+select c.customer_name,
+sum(od.quantity * p.price) as total_revenue
+from customers c 
+join orders o
+on c.customer_id = o.customer_id
+join order_details od
+on o.order_id = od.order_id
+join products p
+on od.product_id = p.product_id
+group by  c.customer_name
+order by total_revenue desc
+limit 5;
+
+
+/*  Question 40 : Which are the top 5 best-selling products based on quantity sold? */
+select p.product_name,
+sum(od.quantity) as  Total_Quantity
+from products p join order_details od
+on p.product_id = od.product_id
+group by p.product_name
+order by Total_Quantity desc
+limit 5;
+
+
+/*  Question 41 : Display the total revenue generated by each product */
+select p.product_name,
+sum(od.quantity * p.price) as Total_revenue
+from products p join order_details od
+on p.product_id = od.product_id
+group by p.product_name
+order by Total_revenue desc;
+
+
+/* Question 42 : Rank Customers based on total revenue */
+select c.customer_name,
+sum(od.quantity * p.price) as Total_revenue,
+rank() over(order by sum(od.quantity * p.price) desc ) as Rank_NO
+from customers c join orders o
+on c.customer_id = o.customer_id 
+join order_details od
+on o.order_id = od.order_id
+join products p
+on od.product_id = p.product_id
+group by c.customer_name
+order by Total_revenue desc;
+
+
+/* Question 43 : Assign a unique row number to customers based on revenue. */
+select c.customer_name,
+sum(od.quantity * p.price) as Total_revenue,
+row_number() over(order by sum(od.quantity * p.price) desc ) as Rank_NO
+from customers c join orders o
+on c.customer_id = o.customer_id 
+join order_details od
+on o.order_id = od.order_id
+join products p
+on od.product_id = p.product_id
+group by c.customer_name
+order by Total_revenue desc;
+
+
+/* Question 44 : assign Dense Rank to customers based on revenue */
+select c.customer_name,
+sum(od.quantity * p.price) as Total_revenue,
+dense_rank() over(order by sum(od.quantity * p.price) desc ) as Dense_Rank_NO
+from customers c join orders o
+on c.customer_id = o.customer_id 
+join order_details od
+on o.order_id = od.order_id
+join products p
+on od.product_id = p.product_id
+group by c.customer_name
+order by Total_revenue desc;
+
+
+/* Question 45 : Display monthly revenue */
+select month(o.order_date) as Month_no,
+sum(od.quantity * p.price) as Total_revenue
+from orders o join order_details od
+on o.order_id = od.order_id
+join products p
+on od.product_id = p.product_id
+group by month_no 
+order by Total_revenue desc;
+
+
+
+/* Question 46 : Find the month with the highest revenue */
+select month(o.order_date) as Month_no,
+sum(od.quantity * p.price) as Total_revenue
+from orders o join order_details od
+on o.order_id = od.order_id
+join products p
+on od.product_id = p.product_id
+group by month_no 
+order by Total_revenue desc
+limit 1;
+
+
+/* Question 47 : Display cumulative (running) revenue by month */
+select month(o.order_date) as month_no,
+sum(od.quantity * p.price) as Total_revenue,
+sum(sum(od.quantity * p.price)) over(order by month(o.order_date))
+as running_revenue
+from orders o join order_details od
+on o.order_id = od.order_id
+join products p
+on od.product_id = p.product_id
+group by month_no ;
+
+
+/* Question 48 : Find the customer who generated the highest revenue */
+
+select c.customer_name,
+sum(od.quantity * p.price) as total_revenue
+from customers c join orders o
+on c.customer_id = o.customer_id
+join order_details od
+on o.order_id = od.order_id
+join  products p
+on od.product_id = p.product_id
+group by c.customer_name
+order by total_revenue desc
+limit 1;
+
+
+
+
+
+
+
+
+
+
